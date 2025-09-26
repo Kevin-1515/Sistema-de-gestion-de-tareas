@@ -1,0 +1,19 @@
+<h2>Mis Tareas</h2>
+
+<!-- Crear tarea -->
+<div>
+  <input [(ngModel)]="newTask.title" placeholder="Título" />
+  <input [(ngModel)]="newTask.description" placeholder="Descripción" />
+  <input [(ngModel)]="newTask.dueDate" type="date" />
+  <button (click)="createTask()">Agregar</button>
+</div>
+
+<hr>
+
+<!-- Listado -->
+<ul>
+  <li *ngFor="let t of tasks">
+    <strong>{{ t.title }}</strong> - {{ t.description }} 
+    <span *ngIf="t.dueDate"> (vence: {{ t.dueDate | date }})</span>
+  </li>
+</ul>
